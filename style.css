@@ -1,0 +1,209 @@
+/* ===== Ultra Premium Base Styles ===== */
+.root {
+    -fx-font-family: "Montserrat", "Segoe UI", sans-serif;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 100%, #f8f9ff, #e6f0ff);
+    -fx-effect: dropshadow(three-pass-box, rgba(143, 168, 255, 0.15), 30, 0, 0, 10);
+}
+
+
+.glass-pane {
+    -fx-background-color: rgba(255, 255, 255, 0.28);
+    -fx-background-radius: 24;
+    -fx-border-radius: 24;
+    -fx-border-color: rgba(255, 255, 255, 0.35);
+    -fx-border-width: 1.2;
+    -fx-effect: dropshadow(three-pass-box, rgba(57, 91, 227, 0.12), 28, 0, 0, 8);
+    -fx-padding: 32;
+}
+
+
+.title {
+    -fx-font-size: 28;
+    -fx-text-fill: linear-gradient(from 0% 0% to 100% 0%, #3a4ba8, #6a11cb);
+    -fx-font-weight: 800;
+}
+
+.subtitle {
+    -fx-font-size: 15;
+    -fx-text-fill: #5a6a85;
+    -fx-font-weight: 500;
+}
+
+/* ===== Luxury Form Controls ===== */
+.text-field, .password-field, .combo-box, .text-area {
+    -fx-font-size: 14;
+    -fx-pref-width: 380;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #d1d9e6;
+    -fx-background-color: rgba(255, 255, 255, 0.85);
+    -fx-padding: 14 18;
+}
+
+.text-field:focused, .password-field:focused, .combo-box:focused {
+    -fx-border-color: linear-gradient(from 0% 0% to 100% 0%, #3a7bd5, #00d2ff);
+    -fx-border-width: 1.5;
+    -fx-effect: dropshadow(gaussian, rgba(58, 123, 213, 0.25), 12, 0, 0, 3);
+}
+
+
+.accent-button {
+    -fx-background-radius: 32;
+    -fx-padding: 14 32;
+    -fx-font-weight: 700;
+    -fx-text-fill: white;
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #3a7bd5, #00d2ff);
+    -fx-effect: dropshadow(gaussian, rgba(58, 123, 213, 0.4), 12, 0, 0, 4);
+    -fx-cursor: hand;
+}
+
+.accent-button:hover {
+    -fx-background-color: linear-gradient(from 0% 0% to 100% 0%, #2c65c7, #00c4ff);
+    -fx-effect: dropshadow(gaussian, rgba(58, 123, 213, 0.5), 16, 0, 0, 6);
+}
+
+.accent-button:pressed {
+    -fx-scale-x: 0.98;
+    -fx-scale-y: 0.98;
+}
+
+
+.note {
+    -fx-font-size: 12;
+    -fx-text-fill: #5a6a85;
+    -fx-opacity: 0.9;
+    -fx-font-style: italic;
+}
+
+.hyperlink {
+    -fx-text-fill: #3a7bd5;
+    -fx-underline: false;
+    -fx-font-weight: 600;
+    -fx-border-color: transparent;
+    -fx-cursor: hand;
+}
+
+.hyperlink:hover {
+    -fx-text-fill: #2c65c7;
+    -fx-underline: true;
+}
+
+.add-car-button {
+    -fx-background-color: #4CAF50;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8px;
+    -fx-border-radius: 8px;
+    -fx-cursor: hand;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.3), 5, 0, 0, 2);
+}
+
+.add-car-button:hover {
+    -fx-background-color: #45a049;
+    -fx-scale-x: 1.05;
+    -fx-scale-y: 1.05;
+}
+
+.add-car-label {
+    -fx-text-fill: #666666;
+    -fx-font-style: italic;
+}
+
+.help-text {
+    -fx-text-fill: #999999;
+    -fx-font-size: 11px;
+}
+
+.feature-highlight {
+    -fx-text-fill: #4CAF50;
+    -fx-font-weight: bold;
+}
+
+/* GridPane in Register Form */
+.grid-pane {
+    -fx-hgap: 10;
+    -fx-vgap: 8;
+    -fx-padding: 10;
+}
+
+/* ComboBox */
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-border-color: #d5dbdb;
+    -fx-border-width: 1;
+    -fx-padding: 6;
+}
+
+.combo-box .arrow-button {
+    -fx-background-color: #3498db;
+    -fx-background-radius: 0 4 4 0;
+}
+
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+/* Fuel Request Screen Specific */
+.main-container {
+    -fx-background-color: #f5f7fa;
+}
+
+.card {
+    -fx-background-color: white;
+    -fx-background-radius: 8;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);
+    -fx-padding: 15;
+}
+
+.card-title {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+    -fx-fill: #2c3e50;
+}
+
+.field-label {
+    -fx-font-size: 14px;
+    -fx-text-fill: #7f8c8d;
+}
+
+/* Radio Buttons */
+.radio-button {
+    -fx-font-size: 14px;
+}
+
+.radio-button .radio {
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: #d5dbdb;
+}
+
+.radio-button:selected .radio {
+    -fx-background-color: #2ecc71;
+    -fx-border-color: #2ecc71;
+}
+
+.radio-button .dot {
+    -fx-background-color: white;
+    -fx-background-radius: 5;
+}
+
+/* Text Area */
+.text-area {
+    -fx-background-color: white;
+    -fx-background-radius: 4;
+    -fx-border-radius: 4;
+    -fx-border-color: #d5dbdb;
+    -fx-padding: 8;
+}
+
+.text-area .content {
+    -fx-background-color: white;
+}
+
+/* Image View */
+.image-view {
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.1), 5, 0, 0, 1);
+}

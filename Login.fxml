@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="application.LoginController"
+            fx:id="root" prefWidth="520" prefHeight="420">
+    <children>
+        <VBox alignment="CENTER" spacing="12" layoutX="60" layoutY="40" AnchorPane.leftAnchor="60" AnchorPane.rightAnchor="60">
+            <Text text="Viva Petrol Station" styleClass="title" />
+            <Text text="Please login to continue" styleClass="subtitle" />
+            <TextField fx:id="txtUsername" promptText="Username" />
+            <PasswordField fx:id="txtPassword" promptText="Password" />
+
+            <!-- Stack for button + particle overlay -->
+            <StackPane fx:id="btnStack" maxWidth="200" alignment="CENTER">
+                <Pane fx:id="particlePane" pickOnBounds="false" />
+                <Button fx:id="btnLogin" text="Login" onAction="#handleLogin" styleClass="accent-button" />
+            </StackPane>
+
+            <HBox spacing="10" alignment="CENTER">
+                <Hyperlink fx:id="linkRegister" text="Register" onAction="#goRegister" />
+                <Label text="|" />
+                <Hyperlink fx:id="linkForgot" text="Forgot Password?" onAction="#goForgot" />
+            </HBox>
+            <Label text="Note: Register to create an account" styleClass="note" />
+        </VBox>
+    </children>
+</AnchorPane>

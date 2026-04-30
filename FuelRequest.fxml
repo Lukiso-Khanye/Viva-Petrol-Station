@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.*?>
+<?import javafx.scene.image.*?>
+
+<AnchorPane xmlns:fx="http://javafx.com/fxml" fx:controller="application.FuelRequestController"
+            fx:id="root" prefWidth="1200" prefHeight="800" styleClass="main-container">
+    
+    <children>
+        <!-- Main ScrollPane to handle overflow -->
+        <ScrollPane AnchorPane.topAnchor="0" AnchorPane.leftAnchor="0" 
+                   AnchorPane.rightAnchor="0" AnchorPane.bottomAnchor="0"
+                   fitToWidth="true" styleClass="main-scroll">
+            
+            <VBox spacing="20" alignment="TOP_CENTER" styleClass="main-content">
+                <padding>
+                    <Insets top="20" left="20" right="20" bottom="20"/>
+                </padding>
+                
+                <!-- Header Section -->
+                <VBox alignment="CENTER" spacing="10" styleClass="header-section">
+                    <Text text="⛽ PREMIUM FUEL REQUEST SYSTEM" styleClass="main-title"/>
+                    <Text text="Select your vehicle, choose fuel type, and calculate costs instantly" styleClass="subtitle"/>
+                    <Separator styleClass="header-separator"/>
+                </VBox>
+                
+                <!-- Main Content Grid -->
+                <HBox spacing="30" alignment="TOP_CENTER" styleClass="content-grid">
+                    
+                    <!-- Left Panel - Vehicle Selection & Fuel Options -->
+                    <VBox spacing="20" prefWidth="400" styleClass="left-panel">
+                        
+                        <!-- Vehicle Selection Card -->
+                        <VBox spacing="15" styleClass="card vehicle-card">
+                            <Text text="🚗 VEHICLE SELECTION" styleClass="card-title"/>
+                            
+                            <VBox spacing="10">
+                                <Label text="Select Car Model:" styleClass="field-label"/>
+                                <ComboBox fx:id="cboCars" prefWidth="350" promptText="Choose your vehicle..."
+                                         styleClass="modern-combo"/>
+                            </VBox>
+                            
+                            <!-- Add Car Section -->
+                            <VBox spacing="10" alignment="CENTER">
+                                <Label text="🆕 Don't see your car in the list?" styleClass="add-car-label"/>
+                                <Button fx:id="btnAddCar" text="➕ ADD NEW CAR" onAction="#addNewCar" 
+                                       styleClass="add-car-button" prefWidth="200"/>
+                                <Label text="Click above to add your car model" styleClass="help-text"/>
+                            </VBox>
+                            
+                            <!-- Car Image Upload -->
+                            <VBox spacing="10" alignment="CENTER">
+                                <Label text="📸 Upload Car Photo (Optional):" styleClass="field-label"/>
+                                <ImageView fx:id="imgCarPhoto" styleClass="car-image"/>
+                                <Button fx:id="btnUploadPhoto" text="📷 Upload Photo" onAction="#uploadCarPhoto" 
+                                       styleClass="upload-button"/>
+                                <Label fx:id="lblCarImage" text="No image uploaded" styleClass="upload-status"/>
+                            </VBox>
+                        </VBox>
+                        
+                        <!-- Fuel Configuration Card -->
+                        <VBox spacing="15" styleClass="card fuel-card">
+                            <Text text="⛽ FUEL CONFIGURATION" styleClass="card-title"/>
+                            
+                            <VBox spacing="10">
+                                <Label text="Fuel Type:" styleClass="field-label"/>
+                                <ComboBox fx:id="cboFuelType" prefWidth="350" styleClass="modern-combo"/>
+                            </VBox>
+                            
+                            <VBox spacing="10">
+                                <Label text="Amount (Litres):" styleClass="field-label"/>
+                                <HBox spacing="10" alignment="CENTER_LEFT">
+                                    <TextField fx:id="txtLiters" promptText="Enter litres..." prefWidth="250"
+                                              styleClass="modern-textfield"/>
+                                    <Button text="Fill Tank" onAction="#fillTank" styleClass="fill-button"/>
+                                </HBox>
+                            </VBox>
+                            
+                            <VBox spacing="8">
+                                <Label text="Payment Option:" styleClass="field-label"/>
+                                <VBox spacing="5">
+                                    <RadioButton fx:id="rbPayNow" text="💳 Pay Now (Best Price)" 
+                                               styleClass="payment-radio"/>
+                                    <RadioButton fx:id="rbPayLater" text="📅 Pay Later (+25% surcharge)" 
+                                               styleClass="payment-radio"/>
+                                </VBox>
+                            </VBox>
+                        </VBox>
+                        
+                        <!-- Action Buttons -->
+                        <HBox spacing="15" alignment="CENTER">
+                            <Button text="🚀 REQUEST FUEL" onAction="#requestFuel" styleClass="primary-button"/>
+                            <Button text="🔄 CLEAR ALL" onAction="#clearAll" styleClass="secondary-button"/>
+                            <Button text="🚪 LOGOUT" onAction="#goLogin" styleClass="logout-button"/>
+                        </HBox>
+                    </VBox>
+                    
+                    <!-- Right Panel - Information & Calculations -->
+                    <VBox spacing="20" prefWidth="450" styleClass="right-panel">
+                        
+                        <!-- Cost Calculation Card -->
+                        <VBox spacing="15" styleClass="card calculation-card">
+                            <Text text="💰 COST CALCULATION" styleClass="card-title"/>
+                            <Label fx:id="lblCalculation" text="💡 Enter fuel amount to see calculations" 
+                                  wrapText="true" styleClass="calculation-display"/>
+                        </VBox>
+                        
+                        <!-- Tank Information Card -->
+                        <VBox spacing="15" styleClass="card tank-card">
+                            <Text text="🔋 TANK INFORMATION" styleClass="card-title"/>
+                            <Label fx:id="lblRemainingCapacity" text="" wrapText="true" 
+                                  styleClass="tank-display"/>
+                        </VBox>
+                        
+                        <!-- Fuel Prices Card -->
+                        <VBox spacing="15" styleClass="card prices-card">
+                            <HBox spacing="10" alignment="CENTER_LEFT">
+                                <Text text="📊 CURRENT FUEL PRICES" styleClass="card-title"/>
+                                <Button text="🔄 Refresh" onAction="#updatePriceLabel" 
+                                       styleClass="refresh-button"/>
+                            </HBox>
+                            <TextArea fx:id="lblPriceInfo" prefRowCount="12" editable="false" 
+                                     wrapText="true" styleClass="price-display"/>
+                        </VBox>
+                    </VBox>
+                </HBox>
+                
+                <!-- Footer -->
+                <VBox alignment="CENTER" spacing="5" styleClass="footer-section">
+                    <Separator styleClass="footer-separator"/>
+                    <Text text="🏆 Premium Fuel Service - Your satisfaction is our priority" 
+                         styleClass="footer-text"/>
+                    <Text text="💡 Tip: Upload a car photo for personalized service!" 
+                         styleClass="tip-text"/>
+                    <Text text="🆕 New Feature: Add your own car model if it's not in our database!" 
+                         styleClass="feature-highlight"/>
+                </VBox>
+            </VBox>
+        </ScrollPane>
+    </children>
+</AnchorPane>
